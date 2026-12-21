@@ -1,4 +1,6 @@
-# Iterative-Array-Data-Transformer
+<p align="center"><img src="docs/assets/banner.svg" alt="Iterative Array Data Transformer" width="100%"></p>
+
+<h1 align="center">Iterative Array Data Transformer</h1>
 
 <div align="center">
 
