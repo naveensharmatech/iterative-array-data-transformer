@@ -1,9 +1,10 @@
-## What this changes
+## What changed
 
 ## Why
 
-## Checks
-- [ ] Tests pass (see DEPLOYMENT.md)
-- [ ] Docs updated if behaviour changed
-- [ ] Honest-status labelling preserved (inactive Zap, reported-not-audited metrics)
-- [ ] No secrets or personal data in code, payloads, or screenshots
+## How it was tested
+
+- [ ] Tests/checks run (list commands and results)
+- [ ] Documentation updated if behaviour or status changed
+- [ ] No secrets, credentials, customer data, or personal information included
+- [ ] Status labels stay honest (live / demonstration / experiment / planned)

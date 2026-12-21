@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in the classification, routing, tests, or docs is wrong
+about: Something in this concept blueprint is broken or incorrect
 labels: bug
 ---
 
@@ -8,8 +8,8 @@ labels: bug
 
 **What you expected**
 
-**Where** (file / workflow step / test name)
+**Where** (document or diagram)
 
-**Environment** (Node version, Zapier plan, accounts involved — no secrets, please)
+**Environment** (versions and platform involved — no secrets or personal data, please)
 
-**Reproduction** (sample payload with personal data removed, if relevant)
+**Reproduction** (minimal steps or a sample with personal data removed, if relevant)

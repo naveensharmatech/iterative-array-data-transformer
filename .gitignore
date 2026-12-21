@@ -1,0 +1,42 @@
+# Environment and secrets — never commit real values
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+keystore.properties
+service-account*.json
+credentials.json
+secrets/
+private/
+
+# Local databases, backups and exports
+*.sqlite
+*.db
+*.dump
+*.bak
+backups/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+out/
+__pycache__/
+*.pyc
+.venv/
+
+# Local tooling / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

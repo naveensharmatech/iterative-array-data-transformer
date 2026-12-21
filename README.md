@@ -5,7 +5,6 @@
 <div align="center">
 
 ![Built with](https://img.shields.io/badge/Make-Concept%20blueprint-6D28D9?style=for-the-badge)
-![Documentation](https://img.shields.io/badge/Explore-Documentation-2563EB?style=for-the-badge)
 
 [🌐 Naveen Sharma](https://naveensharma.net) · [💼 LinkedIn](https://www.linkedin.com/in/naveensharmatech/)
 
@@ -47,4 +46,4 @@ A conceptual multi-variable data transformation blueprint map designed to proces
 
 ## 🔗 Explore more
 
-[Automation & Agent Lab](https://github.com/naveensharmatech/ai-automation-agent-lab) · [Website projects](https://naveensharma.net/#projects)
+[Website projects](https://naveensharma.net/#projects)
