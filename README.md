@@ -2,48 +2,69 @@
 
 <h1 align="center">Iterative Array Data Transformer</h1>
 
-<div align="center">
+<p align="center"><strong>A design for batch record transformation with iterator/aggregator patterns: parse, normalise, and emit consistent structured payloads.</strong></p>
 
-![Built with](https://img.shields.io/badge/Make-Concept%20blueprint-6D28D9?style=for-the-badge)
+<p align="center">
+<img alt="Make" src="https://img.shields.io/badge/Make-Workflow_design-6D28D9?style=flat-square">
+<img alt="JSON" src="https://img.shields.io/badge/JSON-Structured_payloads-000000?style=flat-square&logo=json">
+</p>
 
-[🌐 Naveen Sharma](https://naveensharma.net) · [💼 LinkedIn](https://www.linkedin.com/in/naveensharmatech/)
+<p align="center">
+<a href="https://naveensharma.net/">Naveen Sharma</a> · <a href="https://opility.com/">Opility</a> · <a href="https://www.linkedin.com/in/naveensharmatech/">LinkedIn</a>
+</p>
 
-</div>
+## Overview
 
-### 🗺️ Visual overview
+Automation platforms often receive data as batches: arrays of records with inconsistent casing, dates in mixed formats, domains buried in URLs, and fields that need renaming before another system can use them. This repository documents a transformation design for that problem, built around the iterator/aggregator pattern used in Make-style workflows.
 
-Planned design only. This repository currently contains a concept description, without an executable workflow or verified run.
+It is a design study: the repository contains the architecture and transformation logic, not a deployable workflow export.
+
+## Proposed design
 
 ```mermaid
 flowchart LR
-  A["Batch records"] --> B["Iterator"]
-  B --> C["Parse and normalize"]
-  C --> D["Aggregate structured output"]
-  classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554
-  classDef process fill:#FFF0DB,stroke:#FF6B35,color:#431407
-  classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
-  class A input
-  class B,C,D process
+  A["Batch records"] --> B["Iterator<br/>one record at a time"]
+  B --> C["Parse & normalise<br/>text, dates, domains"]
+  C --> D["Validate<br/>required fields"]
+  D --> E["Aggregator<br/>structured output"]
+  D -.->|invalid record| F["Route to review"]
 ```
 
----
+1. **Iterate** — split the incoming array so each record is processed independently; one bad record never blocks the batch.
+2. **Parse** — extract structured values from free text with regular expressions (for example, isolating a tracking domain from a URL).
+3. **Normalise** — consistent casing, trimmed whitespace, ISO dates, typed numbers, and stable field names.
+4. **Validate** — check required fields per record and route failures to review with the original payload attached.
+5. **Aggregate** — reassemble the cleaned records into a single structured payload for the next system.
 
-A conceptual multi-variable data transformation blueprint map designed to process batch records.  Target Scope: Building baseline logic for custom text parsers, regex tokens to isolate tracking domains, and basic Iterator/Aggregator arrays to manage structural data payloads.
+## Example transformation
 
+```json
+{
+  "input_record": {
+    "Company": "  Example Ltd ",
+    "Website": "https://www.example.com/pricing?utm_source=newsletter",
+    "SignupDate": "22/12/2026",
+    "Seats": "25"
+  },
+  "output_record": {
+    "company": "Example Ltd",
+    "domain": "example.com",
+    "signup_date": "2026-12-22",
+    "seats": 25
+  }
+}
+```
 
-## 🎯 Learning focus
+## Design focus
 
 - Batch processing with iterator and aggregator patterns
 - Text parsing and regular expressions
-- Consistent structured payloads
+- Field mapping and type normalisation
+- Per-record validation and failure routing
+- Consistent structured payloads for downstream systems
 
-## 🧪 Before demonstrating a working version
+## Related work
 
-- Add an exported workflow and setup instructions.
-- Record a sample input and expected output.
-- Test malformed data and failure paths.
-- Attach a run screenshot or execution log once validated.
-
-## 🔗 Explore more
-
-[Website projects](https://naveensharma.net/#projects)
+- [Customer Inquiry Router](https://github.com/naveensharmatech/customer-inquiry-router-zapier) — classification and routing workflow.
+- [CRM Revenue Operations Workflow](https://github.com/naveensharmatech/crm-revenue-operations-workflow) — CRM workflow design.
+- [Portfolio](https://naveensharma.net/) — Naveen Sharma, AI Automation & Integration Engineer.
