@@ -17,7 +17,7 @@
 
 Automation platforms often receive data as batches: arrays of records with inconsistent casing, dates in mixed formats, domains buried in URLs, and fields that need renaming before another system can use them. This repository documents a transformation design for that problem, built around the iterator/aggregator pattern used in Make-style workflows.
 
-It is a design study: the repository contains the architecture and transformation logic, not a deployable workflow export.
+It is a design study: the repository currently contains this README and supporting repository templates only. It does not include executable transformation code, a Make scenario export, automated tests, or a deployable workflow.
 
 ## Proposed design
 
@@ -36,7 +36,7 @@ flowchart LR
 4. **Validate** — check required fields per record and route failures to review with the original payload attached.
 5. **Aggregate** — reassemble the cleaned records into a single structured payload for the next system.
 
-## Example transformation
+## Illustrative transformation (synthetic example)
 
 ```json
 {
